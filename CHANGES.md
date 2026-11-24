@@ -1,9 +1,9 @@
 # What changed in this project and why
 
-**Date:** 2026-11-24
-**Starting point:** commit `f143f6c`
-**Made with:** Claude Code
-**Files changed:** `decision.ipynb`, `tree.png`, `README.md`
+- **Date:** 2026-11-24
+- **Starting point:** commit `f143f6c`
+- **Made with:** Claude Code
+- **Files changed:** `decision.ipynb`, `tree.png`, `README.md`
 
 ## Short version
 
@@ -61,6 +61,8 @@ print(pd.crosstab(both["target"], both["num"] > 0))   # num > 0 means disease
 | Changed `stratify=y` to `stratify=1 - y` | Keeps the same 61 test patients as before, so the label fix is the only change. |
 | Added 10-fold cross-validation (10 repeats) on the training set | The depth should not be chosen by looking at the test set. |
 | Added a feature importance cell | Section 5 of the README needed these values. |
+| Turned the import list at the top from a text cell into a code cell | As text, it did not run. |
+| Wrote all headings and explanations in Arabic and fixed the typos | They mixed Arabic and English. |
 
 The notebook was then run from top to bottom with no errors, which also regenerated `tree.png` with the correct class names.
 
@@ -68,7 +70,7 @@ The notebook was then run from top to bottom with no errors, which also regenera
 
 | Section | Change |
 |---|---|
-| Header | Explained the target and filled in the library versions. |
+| Header | Explained the target, filled in the library versions and put each line in a list item. |
 | 1. Summary | Corrected recall and added the cross-validation results. |
 | 2. Cleaning | Corrected the class counts; explained the label fix, the split and the hidden missing values. |
 | 3. Depth | Updated the table, added the cross-validation table and rewrote the reason for choosing depth 3. |
@@ -97,4 +99,3 @@ The notebook was then run from top to bottom with no errors, which also regenera
 
 - **Low recall:** nothing was done to improve it. Class weights or a lower decision threshold could be tested.
 - **Hidden missing values:** the 6 patients were kept. Without them, cross-validation on depth 3 gives 78.9% accuracy and 71.6% recall.
-- **Imports:** the list of imports at the top of the notebook is still a text cell. Each code cell imports what it needs, so the notebook runs.
