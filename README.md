@@ -131,3 +131,19 @@ In screening, a **false negative** (FN = 8) means a sick patient is sent home un
 ## 7. Conclusion
 
 After removing duplicates and correcting the reversed target, a depth-3 Decision Tree gives an interpretable classifier with 80.3% accuracy, but it detects only 71.4% of sick patients, so it is not suitable for screening as it is. The depth experiment clearly demonstrates overfitting: deeper trees memorize the training data without improving test performance.
+
+## 8. Pruning and Hyperparameter Tuning
+
+To improve the Decision Tree without leaking the test set, we applied **cost-complexity pruning (`ccp_alpha`)** and **`GridSearchCV`** (`criterion`, `max_depth`, `min_samples_split`, `min_samples_leaf`, `ccp_alpha`) strictly on `X_train` (241 patients), then compared models using 10×10 `RepeatedStratifiedKFold` and the 61-patient test set:
+
+| Model | Depth / Leaves | CV Train Acc / Recall / AUC | CV All (302) Acc / Recall / AUC | Test Acc / Recall / FN / FP |
+|---|:-:|:-:|:-:|:-:|
+| Baseline (`max_depth=3, gini`) | 3 / 8 | 0.798 / 0.707 / 0.810 | 0.795 / 0.706 / 0.839 | **0.803** / 0.714 / 8 / **4** |
+| Tuned F1/Acc (`ccp_alpha=0.014, gini, max_depth=4`) | 4 / **7** | 0.799 / 0.756 / 0.830 | 0.793 / 0.710 / 0.818 | 0.754 / 0.714 / 8 / 7 |
+| Tuned Recall (`entropy, min_samples_leaf=8`) | 7 / 17 | 0.803 / **0.783** / **0.845** | 0.788 / 0.752 / **0.864** | 0.705 / **0.750** / **7** / 11 |
+| Tuned ROC-AUC (`entropy, max_depth=3, ccp_alpha=0.014`) | 3 / 8 | **0.806** / 0.695 / 0.836 | **0.807** / **0.754** / 0.844 | 0.770 / 0.643 / 10 / **4** |
+
+- **Cleaner tree with `ccp_alpha=0.014` (`tree_tuned.png`):** pruning removed redundant splits (`thalach`, `oldpeak` under `cp=0, thal=3`) and added `exang <= 0.5` at depth 4, shrinking the tree from 8 leaves to 7 while raising CV recall (+4.9%) and CV ROC-AUC (+2.0%) on `X_train`.
+- **Single-tree ceiling:** hyperparameter tuning and pruning improve cross-validated `ROC-AUC` and `Recall`, while the single 61-patient test split fluctuates (`0.705–0.803` accuracy), reflecting the variance of a single tree on 302 rows.
+
+![Tuned Decision Tree](tree_tuned.png)
