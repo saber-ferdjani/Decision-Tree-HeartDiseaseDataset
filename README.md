@@ -1,6 +1,6 @@
 # Heart Disease Classification Mini-Project: Decision Tree Analysis
 
-- **Dataset:** Heart Disease Dataset (Kaggle)
+- **Dataset:** Heart Disease Dataset ([link from Kaggle](https://www.kaggle.com/datasets/johnsmith88/heart-disease-dataset))
 - **Target:** `target` (1 = heart disease present, 0 = healthy, **after correcting the reversed labels of the Kaggle file**, see section 2)
 - **Tools:** Python 3.14.7, scikit-learn 1.9.1, pandas 3.0.6, matplotlib 3.11.2
 - **Random state:** 42
